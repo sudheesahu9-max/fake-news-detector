@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detector</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #87CEEB, #4facfe);
+            color: #333;
+        }
+
+        .container {
+            width: 60%;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 8px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        p {
+            color: #777;
+        }
+
+        textarea, input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        button {
+            background: #4facfe;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #3793e0;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .fake {
+            background: #ffe5e5;
+            color: #cc0000;
+        }
+
+        .real {
+            background: #e6ffed;
+            color: #008a2e;
+        }
+
+        .error {
+            color: #856404;
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+        }
+
+        .confidence {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📰 Fake News Detector</h1>
+    <p>Check whether a news article is real or fake using AI</p>
+
+    <form action="/predict" method="post">
+
+        <h3>Enter News Text</h3>
+        <textarea name="text_data" placeholder="Paste news content here..."></textarea>
+
+        <h3>OR Enter URL</h3>
+        <input type="text" name="url_data" placeholder="Paste article URL here">
+
+        <br><br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="result
+        {% if 'Fake News' in prediction_text %}fake
+        {% elif 'Real News' in prediction_text %}real
+        {% else %}error{% endif %}">
+        {{ prediction_text }}
+    </div>
+
+        {% if confidence %}
+            <div class="confidence">
+                Confidence: {{ confidence }}
+            </div>
+        {% endif %}
+    {% endif %}
+
+    <footer>
+        Built using Machine Learning + Flask
+    </footer>
+</div>
+
+</body>
+</html>

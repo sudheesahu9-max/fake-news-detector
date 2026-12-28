@@ -1,0 +1,6 @@
+Flask
+joblib
+requests
+beautifulsoup4
+scikit-learn==1.7.2
+gunicorn
