@@ -7,3 +7,5 @@ venv/
 .vscode/
 .DS_Store
 evaluation.csv
+old_models/
+.ipynb_checkpoints/
