@@ -128,9 +128,9 @@ The dataset file is not included in this repository. Please refer to the origina
 ## Contributors
 
 - **Sudhee Sahu**
-GitHub: @sudheesahu9-max
+GitHub: [@sudheesahu9-max](https://github.com/sudheesahu9-max)
 
 - **Shruti Khare**
-GitHub: @shruti-khare2007
+GitHub: [@shruti-khare2007](https://github.com/shruti-khare2007)
 
 Developed collaboratively as a machine-learning project.
